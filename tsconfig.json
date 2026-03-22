@@ -8,7 +8,7 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@pages/*": ["src/pages/*"],
+      "@pages/*": ["src/main/*"],
       "@utils/*": ["src/utils/*"],
       "@fixtures/*": ["src/fixtures/*"],
       "@data/*": ["src/data/*"]
