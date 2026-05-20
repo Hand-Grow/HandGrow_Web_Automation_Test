@@ -46,8 +46,6 @@ test.describe("Handgrow Cooperative Login Functionality", () => {
     const password = process.env.VALID_COOP_PASSWORD || "123456";
 
     await handgrowLoginPage.login(email, password);
-    await expect(
-      handgrowLoginPage.page.getByText("Đăng nhập thành công"),
-    ).toBeVisible();
+    await expect(handgrowLoginPage.page).toHaveURL(/.*cooperative/);
   });
 });

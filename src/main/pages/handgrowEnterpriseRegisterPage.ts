@@ -41,7 +41,6 @@ export class HandgrowEnterpriseRegisterPage extends BasePage {
     phone: string,
     province: string,
     commune: string,
-    produce: string,
     pass: string,
   ) {
     await this.companyNameInput.fill(companyName);
@@ -49,7 +48,6 @@ export class HandgrowEnterpriseRegisterPage extends BasePage {
     await this.phoneInput.fill(phone);
     if (province) await this.provinceSelect.selectOption({ label: province });
     if (commune) await this.communeSelect.selectOption({ label: commune });
-    if (produce) await this.produceSelect.selectOption({ label: produce });
     await this.passwordInput.fill(pass);
     await this.confirmPasswordInput.fill(pass);
     await this.registerButton.click();

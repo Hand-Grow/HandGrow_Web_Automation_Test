@@ -13,7 +13,6 @@ test.describe("Handgrow Enterprise Register Functionality", () => {
     await expect(handgrowEnterpriseRegisterPage.phoneInput).toBeVisible();
     await expect(handgrowEnterpriseRegisterPage.provinceSelect).toBeVisible();
     await expect(handgrowEnterpriseRegisterPage.communeSelect).toBeVisible();
-    await expect(handgrowEnterpriseRegisterPage.produceSelect).toBeVisible();
     await expect(handgrowEnterpriseRegisterPage.passwordInput).toBeVisible();
     await expect(
       handgrowEnterpriseRegisterPage.confirmPasswordInput,
@@ -51,19 +50,6 @@ test.describe("Handgrow Enterprise Register Functionality", () => {
     ).toBeVisible();
   });
 
-  test("should display error for invalid phone format", async ({
-    handgrowEnterpriseRegisterPage,
-  }) => {
-    await handgrowEnterpriseRegisterPage.phoneInput.fill("123"); // Invalid phone
-    await handgrowEnterpriseRegisterPage.passwordInput.fill("password123");
-    await handgrowEnterpriseRegisterPage.registerButton.click();
-    await expect(
-      handgrowEnterpriseRegisterPage.page.getByText(
-        "Số điện thoại không hợp lệ",
-      ),
-    ).toBeVisible();
-  });
-
   test("should fill out the enterprise form successfully with valid random data", async ({
     handgrowEnterpriseRegisterPage,
   }) => {
@@ -86,12 +72,43 @@ test.describe("Handgrow Enterprise Register Functionality", () => {
       randomPhone,
       "Thành phố Hồ Chí Minh",
       "-- Chọn xã / phường --",
-      "Trái cây",
       securePassword,
     );
 
     await expect(
       handgrowEnterpriseRegisterPage.page.getByText("Đăng ký thành công"),
+    ).toBeVisible();
+  });
+
+  test("should display error for invalid phone number format", async ({
+    handgrowEnterpriseRegisterPage,
+  }) => {
+    // 1. Tạo timestamp để làm đuôi random
+    const timestamp = Date.now();
+
+    // 2. Lắp ghép dữ liệu
+    const randomCompanyName = `Doanh nghiệp ${timestamp}`;
+    const randomEmail = `congty_${timestamp}@example.com`;
+
+    // Random số điện thoại, bắt đầu bằng '09'
+    const randomPhone = `09${Math.floor(100 + Math.random() * 900)}`; // Số điện thoại không đủ 10 số
+
+    // Mật khẩu có thể để tĩnh hoặc ghép timestamp, nhớ đảm bảo đủ độ khó (Hoa, thường, số)
+    const securePassword = `HandGrow@${timestamp}`;
+
+    await handgrowEnterpriseRegisterPage.register(
+      randomCompanyName,
+      randomEmail,
+      randomPhone,
+      "Thành phố Hồ Chí Minh",
+      "-- Chọn xã / phường --",
+      securePassword,
+    );
+
+    await expect(
+      handgrowEnterpriseRegisterPage.page.getByText(
+        "Sai định dạng số điện thoại",
+      ),
     ).toBeVisible();
   });
 });
